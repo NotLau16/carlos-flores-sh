@@ -7,12 +7,13 @@ export default function HeroSection() {
   const [index, setIndex] = useState(0);
   const slide = HERO_SLIDES[index];
 
+  // Reset autoplay timer cleanly whenever the user changes slide manually
   useEffect(() => {
-    const timer = setInterval(() => {
+    const timer = setTimeout(() => {
       setIndex((i) => (i + 1) % HERO_SLIDES.length);
     }, 6500);
-    return () => clearInterval(timer);
-  }, []);
+    return () => clearTimeout(timer);
+  }, [index]);
 
   const prev = () => setIndex((i) => (i - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
   const next = () => setIndex((i) => (i + 1) % HERO_SLIDES.length);
@@ -21,34 +22,44 @@ export default function HeroSection() {
     <section id="inicio" className="relative bg-[#0F293B]">
       {/* Full-Width Modern Commercial Slider */}
       <div className="relative min-h-[580px] sm:min-h-[600px] lg:min-h-[640px] flex items-center overflow-hidden">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={slide.id}
-            initial={{ opacity: 0.25, scale: 1.03 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0.25 }}
-            transition={{ duration: 0.7, ease: 'easeOut' }}
-            className="absolute inset-0"
-          >
-            <img
-              src={slide.image}
-              alt={slide.title}
-              className="w-full h-full object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0B3042]/92 via-[#0B3042]/70 to-[#0B3042]/25" />
-          </motion.div>
-        </AnimatePresence>
+        {/* All slides stacked & preloaded for instant, perfectly synchronized crossfade (zero lag or flash) */}
+        <div className="absolute inset-0">
+          {HERO_SLIDES.map((s, idx) => {
+            const isActive = idx === index;
+            return (
+              <motion.div
+                key={s.id}
+                initial={false}
+                animate={{
+                  opacity: isActive ? 1 : 0,
+                  scale: isActive ? 1 : 1.03,
+                }}
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute inset-0 pointer-events-none"
+                style={{ zIndex: isActive ? 2 : 1 }}
+              >
+                <img
+                  src={s.image}
+                  alt={s.title}
+                  className="w-full h-full object-cover object-center"
+                />
+              </motion.div>
+            );
+          })}
+          {/* Single persistent gradient overlay so lighting never flickers */}
+          <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#0B3042]/92 via-[#0B3042]/70 to-[#0B3042]/25 pointer-events-none" />
+        </div>
 
-        {/* Hero Copy */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-28 sm:pt-16 sm:pb-24 flex items-center">
+        {/* Hero Copy — locked to the exact same transition timing */}
+        <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-28 sm:pt-16 sm:pb-24 flex items-center">
           <div className="max-w-2xl text-white">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="popLayout" initial={false}>
               <motion.div
                 key={slide.id}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.45 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               >
                 <span className="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 px-4 py-1.5 text-xs font-semibold tracking-wider uppercase text-[#D9EEFB] mb-5">
                   {slide.badge}
@@ -89,7 +100,7 @@ export default function HeroSection() {
         </div>
 
         {/* Carousel Arrows & Dots */}
-        <div className="absolute bottom-6 left-0 right-0 z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div className="absolute bottom-6 left-0 right-0 z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           <div className="flex items-center gap-2">
             {HERO_SLIDES.map((s, idx) => (
               <button
