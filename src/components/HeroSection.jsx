@@ -20,7 +20,7 @@ export default function HeroSection() {
   return (
     <section id="inicio" className="relative bg-[#0F293B]">
       {/* Full-Width Modern Commercial Slider */}
-      <div className="relative h-[500px] sm:h-[580px] lg:h-[640px] overflow-hidden">
+      <div className="relative min-h-[580px] sm:min-h-[600px] lg:min-h-[640px] flex items-center overflow-hidden">
         <AnimatePresence mode="wait">
           <motion.div
             key={slide.id}
@@ -40,7 +40,7 @@ export default function HeroSection() {
         </AnimatePresence>
 
         {/* Hero Copy */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-28 sm:pt-16 sm:pb-24 flex items-center">
           <div className="max-w-2xl text-white">
             <AnimatePresence mode="wait">
               <motion.div

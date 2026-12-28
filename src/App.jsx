@@ -30,16 +30,15 @@ export default function App() {
 
   const handleClearQuote = () => setQuoteItems([]);
 
-  const scrollToContact = () => {
-    const el = document.getElementById('contacto');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <div className="min-h-screen bg-white text-[#0F293B]">
       <IntroOverlay isVisible={introVisible} onFinish={handleFinishIntro} />
 
-      <Header quoteCount={quoteItems.length} onOpenQuote={scrollToContact} />
+      <Header
+        quoteItems={quoteItems}
+        onRemoveQuote={handleRemoveQuote}
+        onClearQuote={handleClearQuote}
+      />
       <main>
         <HeroSection />
         <BrandCarousel />
