@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-cf-teal: #0B5B63;
+  --color-cf-teal-dark: #074147;
+  --color-cf-blue: #1F6CA8;
+  --color-cf-steel: #3B7197;
+  --color-cf-sky: #8EC0E4;
+  --color-cf-mist: #EDF4FA;
+  --color-cf-ice: #DDEBF6;
+  --color-cf-ink: #0F293B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: #0F293B;
+  background-color: #FFFFFF;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+}
+
+/* Smooth infinite brand carousels */
+@keyframes brandScrollLeft {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes brandScrollRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.brand-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: brandScrollLeft 45s linear infinite;
+}
+
+.brand-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: brandScrollRight 52s linear infinite;
+}
+
+.brand-marquee-left:hover,
+.brand-marquee-right:hover {
+  animation-play-state: paused;
+}
+
+/* Tactile button shine sweep on hover */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn-sheen:hover::after {
+  left: 140%;
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #EDF4FA;
+}
+::-webkit-scrollbar-thumb {
+  background: #8EC0E4;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0B5B63;
+}
